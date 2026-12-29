@@ -5,7 +5,6 @@
 .start>*{--w:min(100cqw - 2*var(--pad),1480px);--from:calc(50cqw - var(--w)*.5278);--to:calc(50cqw - var(--w)*.5139)}
 
 /* header on white: colour logo, white logo once the header is fixed on the dark bar */
-.head__logo .on-dark,.head.is-fixed .head__logo .on-light{display:none}.head.is-fixed .head__logo .on-dark{display:block}
 
 /* ---- first screen ---- */
 .hero--a{background:#fff;--focus:var(--deep)}

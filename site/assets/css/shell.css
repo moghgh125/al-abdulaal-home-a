@@ -1,0 +1,64 @@
+/* The frame shared by Home A and the inner pages: header menus and footer. Loaded after home.css. */
+/* ---- header: light logo at the top of a page, white logo on the fixed ink bar ---- */
+.head__logo .on-dark,.head.is-fixed .head__logo .on-light{display:none}.head.is-fixed .head__logo .on-dark{display:block}
+.home-a .head__row,.inner .head__row{gap:clamp(14px,1.9vw,28px)}
+.head__nav{align-items:center}.head__nav a[aria-current=page]::after,.dd.is-area>button::after{transform:none}
+.home-a .head__nav,.inner .head__nav{gap:clamp(16px,2.1vw,32px);margin-inline-start:clamp(4px,1.6vw,26px)}
+.head__end{display:flex;align-items:center;gap:clamp(14px,1.7vw,26px);margin-inline-start:auto;font:600 16px/1.5 var(--body);white-space:nowrap}.head__end .head__lang{margin:0}
+.head__in{padding:10px 0}.head__tel{padding:9px 20px;border-radius:24px;box-shadow:inset 0 0 0 1.5px currentColor;font-weight:700;transition:background-color var(--quick),color var(--quick)}
+@media (hover:hover){.head__in:hover,.home-a .head__lang:hover,.inner .head__lang:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.head__tel:hover{background:var(--teal);color:var(--ink)}}
+/* ---- drop-down menus: the panel comes down like a roof ---- */
+.dd{position:relative}.dd>button{position:relative;display:flex;align-items:center;gap:8px;font:inherit;padding:10px 0;white-space:nowrap}
+.dd>button::after{content:"";position:absolute;inset:auto 0 2px;height:3px;background:currentColor;transform:scaleX(0);transition:transform .35s var(--settle)}.dd.is-open>button::after{transform:none}
+.dd__i{width:11px;transition:transform .35s var(--settle)}.is-open>button .dd__i{transform:rotate(180deg)}
+.dd__p{position:absolute;top:calc(100% + 14px);inset-inline-start:-28px;z-index:5;background:#fff;color:var(--ink);--focus:var(--deep);border-radius:28px;padding:14px;box-shadow:0 24px 60px rgb(23 49 63/.2);visibility:hidden;opacity:0;clip-path:inset(0 0 100% round 28px);transition:clip-path .45s var(--settle),opacity .2s,visibility 0s .45s}
+.dd__p::before{content:"";position:absolute;inset:-16px 0 auto;height:16px}
+.dd.is-open .dd__p{visibility:visible;opacity:1;clip-path:inset(-20px -80px -90px round 28px);transition:clip-path .5s var(--settle),opacity .15s}
+.dd__p a{padding:0}.dd__p a::after{display:none}.dd__p b,.dd__p small{display:block}.dd__p small{font-weight:400;font-size:15px;line-height:1.5}
+.dd__p--services{width:min(740px,calc(100vw - 60px))}
+.dd__g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dd__c{position:relative;border-radius:20px;padding:20px 18px 18px!important;font-size:18px;color:var(--ink);transition:background-color var(--quick)}.dd__c--1{background:var(--teal)}.dd__c--2{background:var(--slate)}.dd__c--3{background:var(--ink);color:#fff}
+.dd__h{display:block;width:118px;height:150px;margin:0 auto 16px;position:relative;container-type:inline-size;--c:var(--ink);--g:#fff}.dd__c--3 .dd__h{--c:var(--teal);--g:var(--slate)}
+.dd__h::before{content:"";position:absolute;inset:0 0 auto;height:53px;background:var(--c);clip-path:polygon(50% 0,100% 41.5px,100% 100%,50% 11.5px,0 100%,0 41.5px);transition:transform .45s var(--settle)}
+.dd__h>span{position:absolute;inset:18px 0 0;overflow:hidden;background:var(--g);clip-path:polygon(50% 0,100% 41.5px,100% 100%,0 100%,0 41.5px)}
+.dd__h img{position:absolute;max-width:none;width:112px;height:auto;left:3px;top:19px;transition:transform .7s var(--settle)}.dd__c--1 img{width:150px;left:-7px;top:18px}.dd__c--3 img{width:84px;left:17px;top:18px}
+.dd__s{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.dd__s a{padding:12px 18px;border-radius:16px;font-size:17px;transition:background-color var(--quick)}
+.dd__p--info{width:280px;display:grid;gap:2px}.dd__p--info a{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;font-size:17px;transition:background-color var(--quick)}.dd__p--info .roof-i{width:20px;fill:var(--teal);transition:transform .35s var(--settle)}
+.dd__p a[aria-current=page]{box-shadow:inset 0 0 0 2px var(--teal)}
+@media (hover:hover){.dd__s a:hover,.dd__p--info a:hover{background:var(--paper)}.dd__p--info a:hover .roof-i{transform:translateY(-3px)}.dd__c:hover .dd__h::before{transform:translateY(-7px)}.dd__c:hover img{transform:scale(1.05)}}
+/* ---- phone menu with two groups ---- */
+.menu__nav--deep a,.menu__g>button{font:700 clamp(24px,6.6vw,32px)/1.3 var(--head)}.menu__g{border-bottom:1px solid rgb(255 255 255/.16)}
+.menu__g>button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 0;text-align:start}.menu__g .dd__i{width:18px}
+.menu__l{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--settle),visibility 0s .45s}.menu__g.is-open .menu__l{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--settle)}
+.menu__l>div{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.menu__l a{font-size:18px;line-height:1.5;padding:9px 0;border:0;color:#D6E3E8}.menu__l>div::after{content:"";grid-column:1/-1;height:12px}
+.menu__nav--deep a[aria-current=page]{color:var(--teal)}
+@media (max-width:1240px){.head__tel{display:none}
+  /* the wide panel lines up with the page edge, so it never leaves the screen */
+  .js .head__row>.head__nav{animation-fill-mode:backwards}.dd:has(.dd__p--services){position:static}.dd__p--services{top:calc(100% - 14px);inset-inline-start:var(--pad);width:min(740px,calc(100vw - 2*var(--pad)))}}
+@media (max-width:1000px){.head__end{display:none}}
+
+/* ---- footer: the giant logo ---- */
+.ft{background:var(--teal);color:var(--ink);--focus:var(--ink);overflow:clip;padding:68px 0 56px;position:relative}
+.ft__in{display:grid;grid-template-columns:696fr 500fr;gap:7.72%}
+.ft__name{font:700 clamp(30px,2.92vw,42px)/1.25 var(--head)}.ft__p{font-weight:700;font-size:19px;line-height:1.6;margin-top:5px}
+.ft__cols{display:grid;grid-template-columns:178fr 180fr 338fr;margin-top:28px;padding-top:32px;border-top:1px solid rgb(23 49 63/.28);min-height:344px;font-weight:700;font-size:18px}
+.ft h3{font-size:23px;line-height:1.3;margin-bottom:11px}.ft nav{display:flex;flex-direction:column;align-items:flex-start}.ft nav a{padding:6.5px 0;line-height:27px}
+.ft__c p{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:26px;padding:7px 0}.ft__c .ic{flex:none;margin-top:2px}.ft__c a{padding-block:7px;margin-block:-7px}
+.ft__legal{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 24px;padding-top:21px;border-top:1px solid rgb(23 49 63/.28);font-weight:700;font-size:17px;line-height:1.5}
+.ft__legal .pending{justify-self:end}.ft__r{font-weight:400;font-size:16px}.ft__legal div{display:flex;gap:26px;justify-self:end}.ft__legal button{font-weight:700}.ft__legal div>*{padding:7px 0}
+.ft__mark{align-self:start;width:100%;margin-top:4px;margin-bottom:-120px;fill:var(--ink);overflow:visible}.ft__house{fill:#fff}
+@media (hover:hover){.ft nav a:hover,.ft__c a:hover,.ft__legal :is(a,button):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
+.js .ft__mark[data-r]{opacity:1;transform:none}.js .ft__mark>g{opacity:0}.js .ft__mark.is-in>g{opacity:1}
+.js .is-in .ft__roof{animation:m-roof .9s .55s var(--settle) both}.js .is-in .ft__house{animation:m-rise .8s var(--settle) both}.js .is-in .ft__man{animation:m-rise .7s calc(.4s + var(--i)*.12s) var(--settle) both}.js .is-in .ft__hand{animation:m-hand .8s .15s var(--settle) both}
+
+/* the footer on tablets and phones */
+@media (max-width:1180px){
+  .ft__in{grid-template-columns:1fr;gap:0}.ft__mark{width:min(420px,70%);margin:56px auto -110px}
+}
+@media (max-width:700px){
+  .ft{padding:52px 0 0}.ft__cols{grid-template-columns:1fr 1fr;gap:34px 20px;padding-bottom:34px}.ft__c{grid-column:1/-1}.ft__legal{grid-template-columns:1fr;gap:8px}.ft__legal>*{justify-self:start!important}.ft__legal div>*{padding:9px 0}.ft__mark{width:82%;margin-top:44px;margin-bottom:-18%}
+}
+@media (max-width:360px){.ft__c .mail{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.js .ft__mark>g{opacity:1;transform:none!important}
+  /* visible at once, so a field or link inside can take the focus straight away */
+  .dd__p,.dd__p *,.menu *{transition:none!important}}

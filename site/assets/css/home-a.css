@@ -22,6 +22,8 @@
 /* English words are longer: a smaller title and a tighter button keep them clear of the house */
 [dir=ltr] .sv__b:not(.sv__b--1) h3{font-size:clamp(21px,5.7cqw,32px)}.sv__t .btn{padding-inline:clamp(16px,4.6cqw,26px);gap:clamp(8px,2.4cqw,14px)}.sv__b--1 .btn{padding-inline:clamp(18px,3.7cqw,26px)}[dir=ltr] .sv__b .btn{font-size:clamp(15px,3.9cqw,17px)}@media (min-width:701px){[dir=ltr] .sv__b--1 .btn{font-size:clamp(15px,2.55cqw,17px);padding-inline:clamp(16px,3cqw,26px)}}
 .sv__t .under{margin:18px 0 16px}.sv__t .btn{margin-top:auto}.sv__b--3 .btn--teal{--sweep:#fff}.sv__b--3 .btn--teal:hover{color:var(--ink)}
+/* the whole block opens its list of CVs; the request button stays on top of that link */
+.sv__t{position:static!important}.sv__t>*{position:relative;z-index:1}.sv__t h3,.sv__t p,.sv__t ul{position:static}.sv__t h3 a::after{content:"";position:absolute;inset:0;border-radius:28px;z-index:1}.sv__t .btn,.sv__t .under{z-index:2}
 /* the house stands on the bottom edge of its block and its roof comes out over the top */
 .sv__h{position:absolute;inset-inline-end:24px;bottom:0;width:36.03%;height:calc(100% + 58px);pointer-events:none}.sv__b--1 .sv__h{width:49.28%;height:calc(100% + 55px)}
 .sv__h .house__in,.sv__h .house__body{height:100%}
@@ -116,20 +118,6 @@
 /* evening falls, then the house lights come on */
 .js .ct__bg[data-r]{opacity:1;transform:none}.js .ct__bg img{filter:brightness(.3) saturate(.6);transform:scale(1.08);transition:filter 1.8s .3s,transform 2.4s var(--settle)}.js .ct__bg.is-in img{filter:none;transform:none}
 
-/* ---- footer: the giant logo ---- */
-.ft{background:var(--teal);color:var(--ink);--focus:var(--ink);overflow:clip;padding:68px 0 56px;position:relative}
-.ft__in{display:grid;grid-template-columns:696fr 500fr;gap:7.72%}
-.ft__name{font:700 clamp(30px,2.92vw,42px)/1.25 var(--head)}.ft__p{font-weight:700;font-size:19px;line-height:1.6;margin-top:5px}
-.ft__cols{display:grid;grid-template-columns:178fr 180fr 338fr;margin-top:28px;padding-top:32px;border-top:1px solid rgb(23 49 63/.28);min-height:344px;font-weight:700;font-size:18px}
-.ft h3{font-size:23px;line-height:1.3;margin-bottom:11px}.ft nav{display:flex;flex-direction:column;align-items:flex-start}.ft nav a{padding:6.5px 0;line-height:27px}
-.ft__c p{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:26px;padding:7px 0}.ft__c .ic{flex:none;margin-top:2px}.ft__c a{padding-block:7px;margin-block:-7px}
-.ft__legal{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 24px;padding-top:21px;border-top:1px solid rgb(23 49 63/.28);font-weight:700;font-size:17px;line-height:1.5}
-.ft__legal .pending{justify-self:end}.ft__r{font-weight:400;font-size:16px}.ft__legal div{display:flex;gap:26px;justify-self:end}.ft__legal button{font-weight:700}.ft__legal div>*{padding:7px 0}
-.ft__mark{align-self:start;width:100%;margin-top:4px;margin-bottom:-120px;fill:var(--ink);overflow:visible}.ft__house{fill:#fff}
-@media (hover:hover){.ft nav a:hover,.ft__c a:hover,.ft__legal :is(a,button):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
-.js .ft__mark[data-r]{opacity:1;transform:none}.js .ft__mark>g{opacity:0}.js .ft__mark.is-in>g{opacity:1}
-.js .is-in .ft__roof{animation:m-roof .9s .55s var(--settle) both}.js .is-in .ft__house{animation:m-rise .8s var(--settle) both}.js .is-in .ft__man{animation:m-rise .7s calc(.4s + var(--i)*.12s) var(--settle) both}.js .is-in .ft__hand{animation:m-hand .8s .15s var(--settle) both}
-
 /* ================= tablet ================= */
 @media (max-width:1180px){
   .sv__grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:74px 20px;margin-top:84px}.sv__b--1{grid-row:auto;grid-column:1/-1;min-height:600px}.sv__b--1 h3{font-size:44px}.sv__b--1 .sv__h{width:46%}.sv__b--1 .sv__t{width:50%}
@@ -138,7 +126,6 @@
   .ab__block{grid-template-columns:1fr;padding:0 40px;gap:0}.ab__t{padding-bottom:10px}.ab__t li{padding-block:22px}.ab__act{margin-top:28px}.ab__h{width:min(780px,100%);margin-inline:auto;padding:36px 0 40px}
   .ab__facts{grid-template-columns:1fr 1fr}.ab__f{min-height:150px}
   .fq__row{grid-template-columns:7fr 4.6fr;gap:4%}.fq .qa__q{padding-inline:22px}.fq .qa::after{inset-inline:22px}.fq .qa__a p{padding-inline:22px}.fq .qa h3,.fq .qa.is-open h3{font-size:21px}.fq__base .num{font-size:22px}
-  .ft__in{grid-template-columns:1fr;gap:0}.ft__mark{width:min(420px,70%);margin:56px auto -110px}
 }
 @media (max-width:900px){
   .sv__b:not(.sv__b--1){grid-column:1/-1}.sv__b:not(.sv__b--1) .sv__h{width:30%}.sv__b:not(.sv__b--1) .sv__t{width:64%}
@@ -164,11 +151,10 @@
   .ab__facts{gap:12px;margin-top:12px}.ab__f{padding:20px 16px;min-height:140px;border-radius:22px}.ab__f dt{font-size:15.5px;gap:8px}.ab__f .roof-i{width:20px}.ab__f dd{font-size:17px;margin-top:12px}.ab__f .big{font-size:21px}.ab__f.is-phones dd{font-size:18.5px;margin-top:4px}.ab__f.is-phones a{padding-block:8px;margin-block:0}.ab__f .pending{padding-inline:10px;font-size:14px}
   .fq{padding:56px 0 60px}.fq__main>p{font-size:18px}.fq__list{margin:24px -4px 0}.fq .qa__q{min-height:80px;padding:12px 18px}.fq .qa::after{inset-inline:18px}.fq .qa__a p{padding:0 18px 24px;font-size:17.5px}.fq .qa h3,.fq .qa.is-open h3{font-size:20px}
   .ct{padding-bottom:52px}.ct__p{font-size:18px}.ct .form{padding:22px 18px}.ct__tel{font-size:16px}.ct__tel .num{font-size:22px}
-  .ft{padding:52px 0 0}.ft__cols{grid-template-columns:1fr 1fr;gap:34px 20px;padding-bottom:34px}.ft__c{grid-column:1/-1}.ft__legal{grid-template-columns:1fr;gap:8px}.ft__legal>*{justify-self:start!important}.ft__legal div>*{padding:9px 0}.ft__mark{width:82%;margin-top:44px;margin-bottom:-18%}
 }
-@media (max-width:360px){.fq__base .num{font-size:20px}.ct__tel .num{font-size:17.5px}.ct__tel .num,.fq__base .num{padding-block:9px}.sv__b:not(.sv__b--1) .sv__h{width:35%;inset-inline-end:12px}.sv__b:not(.sv__b--1) .sv__t{width:calc(65% - 12px);padding-inline:14px}.sv__b:not(.sv__b--1) .btn svg{display:none}.sv__b:not(.sv__b--1) .btn{font-size:15px}[dir=ltr] .sv__b:not(.sv__b--1) h3{font-size:19px}.ft__c .mail{font-size:15px}.ab__f.is-phones dd{font-size:16px}.ab__f .big{font-size:18.5px}}
+@media (max-width:360px){.fq__base .num{font-size:20px}.ct__tel .num{font-size:17.5px}.ct__tel .num,.fq__base .num{padding-block:9px}.sv__b:not(.sv__b--1) .sv__h{width:35%;inset-inline-end:12px}.sv__b:not(.sv__b--1) .sv__t{width:calc(65% - 12px);padding-inline:14px}.sv__b:not(.sv__b--1) .btn svg{display:none}.sv__b:not(.sv__b--1) .btn{font-size:15px}[dir=ltr] .sv__b:not(.sv__b--1) h3{font-size:19px}.ab__f.is-phones dd{font-size:16px}.ab__f .big{font-size:18.5px}}
 @media (prefers-reduced-motion:reduce){
-  .js .sv__bg,.js .ab__block[data-r]{clip-path:none}.js :is(.sv__h,.ab__h) :is(.house__body,.house__roof),.js :is(.sv__t>*,.sv__wm,.st__t>*,.team img,.ab__t li,.ab__f,.fq__list .qa,.fq__side .house__win>img,.fq__side .fq__base,.ft__mark>g){opacity:1;transform:none!important}
+  .js .sv__bg,.js .ab__block[data-r]{clip-path:none}.js :is(.sv__h,.ab__h) :is(.house__body,.house__roof),.js :is(.sv__t>*,.sv__wm,.st__t>*,.team img,.ab__t li,.ab__f,.fq__list .qa,.fq__side .house__win>img,.fq__side .fq__base){opacity:1;transform:none!important}
   .js .sv__wm{opacity:.16}.js .sv__b--3 .sv__wm{opacity:.06}
   .js .st__row .st__ph--1{clip-path:polygon(80.25% 0,100% 0,100% 100%,80.25% 100%,67.23% 50%)!important}.js .st__row .st__ph--2{clip-path:polygon(41.67% 0,75.62% 0,62.6% 50%,75.62% 100%,41.67% 100%,28.65% 50%)!important}.js .st__row .st__ph--3{clip-path:polygon(0 0,37.04% 0,24.02% 50%,37.04% 100%,0 100%,0 50%)!important}
   .js .st__arrows path{transform:none!important;opacity:1!important}.js .st__ph img{scale:1}.js .ct__bg img{filter:none;transform:none}

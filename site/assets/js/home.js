@@ -93,5 +93,9 @@
   $('[data-again]', form).addEventListener('click', () => { ok.hidden = true; body.hidden = false; F.name.focus({ preventScroll: true }); });
   const fill = o => { ok.hidden = true; body.hidden = false; if (o.service) { F.service.value = o.service; test('service'); } if (o.nat !== undefined) F.nat.value = o.nat; if (o.msg && (!F.msg.value || F.msg.dataset.auto === F.msg.value)) { F.msg.value = o.msg; F.msg.dataset.auto = o.msg; } };
   $$('[data-service]').forEach(a => a.addEventListener('click', () => fill({ service: a.dataset.service, nat: a.hasAttribute('data-country-btn') ? tabs[cur].dataset.k : undefined })));
-  $('[data-finder]').addEventListener('submit', e => { e.preventDefault(); const f = e.target.elements; fill({ service: 'recruit', nat: f.nat.value, msg: d.pre.replace('{j}', f.job.value).replace('{e}', f.exp.value) }); go($('#contact')); });
+  /* Home A: the search card and the country button open the CV list. Numbers are the ids the office system uses */
+  const NAT = { ph: 174, id: 302, et: 300, bd: 18 }, listUrl = (page, o) => page + '?' + new URLSearchParams(Object.entries({ type: 'estqdam', ...o }).filter(x => x[1]));
+  const openList = (page, o) => { const a = document.createElement('a'); a.href = listUrl(page, o); a.dataset.page = ''; a.hidden = true; document.body.append(a); a.click(); };
+  $('[data-country-go]')?.addEventListener('click', e => { e.currentTarget.href = listUrl('workers.html', { nationality_id: NAT[tabs[cur].dataset.k] }); });
+  $('[data-finder]').addEventListener('submit', e => { e.preventDefault(); const f = e.target.elements; if (e.target.dataset.go) return openList(e.target.dataset.go, { job: [1, 2, 5][f.job.selectedIndex], nationality_id: NAT[f.nat.value], experience_status: ['', 'has_experience', 'no_experience'][f.exp.selectedIndex] }); fill({ service: 'recruit', nat: f.nat.value, msg: d.pre.replace('{j}', f.job.value).replace('{e}', f.exp.value) }); go($('#contact')); });
 })();
