@@ -57,10 +57,10 @@
   $$('.pw button').forEach(b => b.addEventListener('click', () => { const i = $('input', b.parentNode), on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.textContent = on ? _('إخفاء', 'Hide') : _('إظهار', 'Show'); b.setAttribute('aria-pressed', on); }));
   $$('form[data-form=account]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const n = $('.note', f); n.hidden = true; if (wrongIn(f)) return; n.textContent = f.dataset.done; n.hidden = false; $$('.pw input', f).forEach(i => { i.value = ''; }); }));
 
-  /* ---- contact: opens the visitor's own email app with the message ready ---- */
+  /* ---- contact: answers on the page, like the other forms ---- */
   const mail = $('form[data-form=mail]');
   if (mail) {
-    mail.addEventListener('submit', e => { e.preventDefault(); const n = $('.note', mail); n.hidden = true; if (wrongIn(mail)) return; const v = k => mail.elements[k].value.trim(); n.textContent = _('فتحنا رسالة جاهزة في تطبيق البريد لديك. راجعها ثم أرسلها.', 'We opened a ready message in your email app. Check it, then send it.'); n.hidden = false; location.href = `mailto:${mail.dataset.to}?subject=${encodeURIComponent(v('subject'))}&body=${encodeURIComponent(`${v('message')}\n\n${v('name')}\n${v('phone')}\n${v('email')}`)}`; });
+    mail.addEventListener('submit', e => { e.preventDefault(); const n = $('.note', mail); n.hidden = true; if (wrongIn(mail)) return; n.textContent = mail.dataset.done; n.hidden = false; n.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); });
     const c = $('#copy'), s = $('span', c), back = s.textContent; c.addEventListener('click', async () => { try { await navigator.clipboard.writeText(c.dataset.text); s.textContent = _('نُسخ العنوان', 'Address copied'); } catch (x) { s.textContent = _('تعذّر النسخ', 'Could not copy'); } setTimeout(() => { s.textContent = back; }, 2200); });
   }
 

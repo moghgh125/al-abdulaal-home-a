@@ -31,9 +31,9 @@
 [data-for]{display:none}html:not([data-type]) [data-for=estqdam],[data-type=estqdam] [data-for=estqdam],[data-type=egar] [data-for=egar],[data-type=transfer] [data-for=transfer]{display:block}
 
 /* ---- opening of a page: line, house, roof, words ---- */
-.js .ph__line{animation:p-line .9s var(--go) var(--settle) both}@keyframes p-line{from{clip-path:inset(-10px 0 -10px 100%)}to{clip-path:inset(-10px -20px)}}
-[dir=ltr].js .ph__line{animation-name:p-line-l}@keyframes p-line-l{from{clip-path:inset(-10px 0 -10px 100%)}to{clip-path:inset(-10px -20px)}}
-[dir=rtl].js .ph__line{animation-name:p-line-r}@keyframes p-line-r{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px -20px)}}
+.js .ph__line{animation:p-line .9s var(--go) var(--settle) both}@keyframes p-line{from{clip-path:inset(-16px 0 -16px 100%)}to{clip-path:inset(-16px -20px)}}
+[dir=ltr].js .ph__line{animation-name:p-line-l}@keyframes p-line-l{from{clip-path:inset(-16px 0 -16px 100%)}to{clip-path:inset(-16px -20px)}}
+[dir=rtl].js .ph__line{animation-name:p-line-r}@keyframes p-line-r{from{clip-path:inset(-16px 100% -16px 0)}to{clip-path:inset(-16px -20px)}}
 .js .ph__line i{animation:p-pop .5s calc(var(--go) + .75s) var(--settle) both}@keyframes p-pop{from{transform:scale(0)}}
 .js .ph h1 .w>span,.js .au h1 .w>span{animation:word .85s var(--settle) both;animation-delay:calc(var(--go) + .1s + var(--n)*.08s)}
 .js .ph .crumbs,.js .ph__t>:not(h1,.crumbs),.js .pf__t>:not(.crumbs),.js .cn__t>:not(h1,.crumbs),.js .cn__f,.js .au__t>:not(h1){animation:rise .8s calc(var(--go) + .38s) var(--settle) both}.js .ph .crumbs{animation-delay:var(--go)}
