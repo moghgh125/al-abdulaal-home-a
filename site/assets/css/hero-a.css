@@ -1,0 +1,59 @@
+/* Home A hero (Figma 35:12): white page, three houses standing on one running line.
+   The line starts at the dot, passes under the houses, turns the corner and closes around the search card and the services. Loaded after home.css. */
+.start{position:relative;background:#fff;--st:clamp(8px,1.111vw,20px);container-type:inline-size}
+/* --w: width of the content (1296 at 1440); the line starts and turns just outside it. Used only where 100cqw is the page width */
+.start>*{--w:min(100cqw - 2*var(--pad),1480px);--from:calc(50cqw - var(--w)*.5278);--to:calc(50cqw - var(--w)*.5139)}
+
+/* header on white: colour logo, white logo once the header is fixed on the dark bar */
+.head__logo .on-dark,.head.is-fixed .head__logo .on-light{display:none}.head.is-fixed .head__logo .on-dark{display:block}
+
+/* ---- first screen ---- */
+.hero--a{background:#fff;--focus:var(--deep)}
+.home-a .hero--a h1{--h1x:clamp(42px,5vw,94px)}[lang=en] .home-a .hero--a h1{--h1x:clamp(38px,4.7vw,88px)}
+.hero--a .hero__street{flex-basis:min(36vw,592px);margin-top:min(22px,2.2svh)}
+.hero--a .hero__row{width:min(var(--w)*.8302,268cqh);gap:2.6%}
+.hero--a .hero__h--side .house{height:100%}.hero--a .hero__h--mid .house{height:96.6%}
+.hero--a .l-ink{--line:var(--ink)}
+.hero--a .hero__ground{background:none;height:clamp(28px,5svh,56px)}
+.run__bar{display:block;height:var(--st);background:var(--teal);margin-inline:var(--to) var(--from)}
+.js .run__bar{visibility:hidden}
+
+/* ---- the running line (path is measured in hero-a.js from the two .run__bar) ---- */
+.run{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none}
+.run path{fill:none;stroke:var(--teal);stroke-width:var(--st);stroke-linecap:round}
+.run circle{fill:var(--slate);r:calc(var(--st)*.94)}
+.run__dot{transform-box:fill-box;transform-origin:center}
+html:not(.js) .run{display:none}
+
+/* ---- search card, inside the line ---- */
+.home-a .find{background:none;padding:clamp(34px,4.2vw,62px) 0 0}
+.home-a .finder{position:relative;z-index:1;box-shadow:0 14px 36px rgb(23 48 64/.16)}
+.home-a .finder{border-radius:20px}.home-a .finder select{border-radius:10px;border-color:var(--slate)}
+
+/* ---- opening: the line runs, each house grows as the line reaches it, the roofs land last ---- */
+.js .run__bar[data-run-from]{animation:run 1.25s var(--go) linear both}@keyframes run{from{opacity:0}}
+.js .run__dot{animation:pop .5s calc(var(--go) - .08s) var(--settle) both}@keyframes pop{from{transform:scale(0)}}
+.js .hero--a .house__body{animation-delay:calc(var(--go) + .3s + var(--k)*.17s)}
+.js .hero--a .house__roof{animation-delay:calc(var(--go) + .86s + var(--k)*.17s)}
+.js .hero--a .house__win>img{animation-delay:calc(var(--go) + .35s + var(--k)*.17s)}
+.js .hero--a .tag{animation-delay:calc(var(--go) + 1.35s + var(--k)*.12s)}
+/* the logo lands in its own colours, because the page behind it is white */
+.home-a .mark__roof{animation:m-roof .7s .45s var(--settle) both}
+.home-a .mark__hand{animation:m-hand .65s .3s var(--settle) both}
+.home-a .mark__house{animation:m-slate .5s 1.3s forwards}.home-a .mark__people{animation:m-teal .5s 1.3s forwards}
+@keyframes m-slate{to{fill:var(--slate)}}@keyframes m-teal{to{fill:var(--teal)}}
+
+@media (max-width:1000px){.hero--a .hero__street{flex-basis:41.2vw}.home-a .hero--a h1{--h1x:clamp(44px,8.6vw,84px)}[lang=en] .home-a .hero--a h1{--h1x:clamp(38px,7.4vw,72px)}.hero--a .hero__row{width:min(86vw,268cqh)}}
+/* low, wide screens: the nanny's label moves beside the girl, so it never covers her face */
+@container street (min-aspect-ratio:3/1){.hero--a .hero__h--k2 .tag{margin-inline:0;left:auto;right:11%}}
+/* phones: all three houses stand fully on the screen and on the straight part of the line, with closer photos */
+@media (max-width:700px){
+  .start>*{--from:10px;--to:9px}
+  .home-a .hero--a h1{--h1x:clamp(40px,13.2vw,64px)}[lang=en] .home-a .hero--a h1{--h1x:clamp(34px,10.8vw,52px)}
+  .hero--a .hero__street{flex-basis:65vw;min-height:150px}.hero--a .hero__row{width:min(calc(100vw - 44px),190cqh);margin-inline:auto;gap:2%}
+  .hero--a .hero__h--mid{flex-grow:3}.hero--a .hero__h--side{flex-grow:2}.hero--a .tag{font-size:12px;padding:2px 7px}
+  .hero--a .hero__h--mid .house{height:100%}.hero--a .hero__h--side .house{height:88%}
+  .hero--a .hero__h--mid img{--x:-173!important;--y:-45!important;--iw:936!important}
+  .hero--a .hero__h--k0 img{--x:-168!important;--y:-78!important;--iw:680!important}.hero--a .hero__h--k2 img{--x:-178!important;--y:-20!important;--iw:680!important}
+}
+@media (prefers-reduced-motion:reduce){.js .run__dot,.js .run__bar[data-run-from]{animation:none}}
