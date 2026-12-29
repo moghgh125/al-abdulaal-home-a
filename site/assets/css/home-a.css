@@ -69,9 +69,9 @@
 /* ---- about: the team in one large house ---- */
 .ab{padding:66px 0 84px}
 .ab .sec-top p{flex:0 1 330px;font-size:19px;line-height:1.7;padding-top:4px}
-.ab__block{position:relative;margin-top:63px;background:var(--teal);--focus:var(--ink);border-radius:28px;display:grid;grid-template-columns:396fr 780fr;gap:3.7%;padding:0 2.78%;overflow:hidden}
+.ab__block{position:relative;margin-top:63px;background:var(--teal);--focus:var(--ink);border-radius:28px;display:grid;grid-template-columns:minmax(0,396fr) minmax(0,780fr);gap:3.7%;padding:0 2.78%;overflow:hidden}
 .ab__t{padding:44px 0 36px;display:flex;flex-direction:column}
-.ab__t>h3{font-size:clamp(28px,2.64vw,38px);line-height:1.3;white-space:nowrap}
+.ab__t>h3{font-size:clamp(28px,2.64vw,38px);line-height:1.3;text-wrap:balance}[lang=en] .ab__t>h3{font-size:clamp(25px,2.05vw,30px)}
 .ab__t ul{list-style:none;margin:clamp(20px,2.3vw,33px) 0 0;padding:0;flex:1;display:flex;flex-direction:column;border-bottom:1px solid rgb(23 49 63/.28)}
 .ab__t li{flex:1;display:flex;gap:16px;padding:clamp(22px,2.78vw,40px) 0 20px;border-top:1px solid rgb(23 49 63/.28)}.ab__t li .roof-i{flex:none;width:30px;height:20px;fill:#fff;margin-top:9px}
 .ab__t h4{margin:0;font:700 27px/1.3 var(--head)}.ab__t li p{font-weight:700;font-size:18px;line-height:1.6;margin-top:7px}
@@ -147,7 +147,7 @@
   .st__ph,.js .st__row .st__ph{position:relative;height:auto;aspect-ratio:1.3;border-radius:22px;clip-path:none!important}.st__ph img{left:0;top:0;width:100%;height:100%;object-fit:cover}.st__ph--3 img{object-position:50% 62%}
   .st__t{padding-top:20px}.st__t h3{flex-direction:row;align-items:center;gap:16px;font-size:26px}.st__t h3 b{font-size:56px}.st__t p{max-width:none;font-size:18px;margin:10px 0 12px;padding:0}
   .js .st__ph,.js .st__ph img,.js .st__t>*{transition-delay:0s!important}
-  .ab{padding:60px 0 56px}.ab .sec-top p{flex:none}.ab__block{margin-top:30px;padding:0 20px;border-radius:24px}.ab__t{padding-top:28px}.ab__t>h3{font-size:27px;white-space:normal}.ab__t h4{font-size:23px}.ab__t li{gap:12px;padding-block:20px}.ab__t li .roof-i{width:24px;height:16px;margin-top:8px}.ab__t li p{font-size:17px}.ab__act .btn{flex:1 1 100%}.ab__act .under{margin-inline:auto}.ab__h{margin-inline:-10px;width:auto;padding:22px 0 20px}
+  .ab{padding:60px 0 56px}.ab .sec-top p{flex:none}.ab__block{margin-top:30px;padding:0 20px;border-radius:24px}.ab__t{padding-top:28px}.ab__t>h3{font-size:27px}.ab__t h4{font-size:23px}.ab__t li{gap:12px;padding-block:20px}.ab__t li .roof-i{width:24px;height:16px;margin-top:8px}.ab__t li p{font-size:17px}.ab__act .btn{flex:1 1 100%}.ab__act .under{margin-inline:auto}.ab__h{margin-inline:-10px;width:auto;padding:22px 0 20px}
   .ab__facts{gap:12px;margin-top:12px}.ab__f{padding:20px 16px;min-height:140px;border-radius:22px}.ab__f dt{font-size:15.5px;gap:8px}.ab__f .roof-i{width:20px}.ab__f dd{font-size:17px;margin-top:12px}.ab__f .big{font-size:21px}.ab__f.is-phones dd{font-size:18.5px;margin-top:4px}.ab__f.is-phones a{padding-block:8px;margin-block:0}.ab__f .pending{padding-inline:10px;font-size:14px}
   .fq{padding:56px 0 60px}.fq__main>p{font-size:18px}.fq__list{margin:24px -4px 0}.fq .qa__q{min-height:80px;padding:12px 18px}.fq .qa::after{inset-inline:18px}.fq .qa__a p{padding:0 18px 24px;font-size:17.5px}.fq .qa h3,.fq .qa.is-open h3{font-size:20px}
   .ct{padding-bottom:52px}.ct__p{font-size:18px}.ct .form{padding:22px 18px}.ct__tel{font-size:16px}.ct__tel .num{font-size:22px}
